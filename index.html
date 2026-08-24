@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rahaf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <button oncLick="KaranLikMod()">KaranLık Mod</button>
+  <h1>dijital mutfağım hoş geldiniz</h1> 
+  <button onclick="selamla()">beni selamla</button>
+  <p id="karşılama-metni" style="font-weight: bold; color: #b85c38; margin-top: 15px;"></p>
+  <p>burada en sevdiğim tarifleri ve en güzel yemekleri paylaşacağım</p>
+  
+  <h2>en popüler tariflerim:</h2>
+  <button onclick="rastgeleTarifSec()">Rastgele Tarif Seç</button> 
+  <p id="Onerilen-tarif" style="font-weight: bold; color: brown;"></p>
+  <div class="recipe-buttons">
+    <div class="search-box">
+        <span class="search-icon">🔎</span>
+        <input type="text"id="aramaKutusu" oninput="aramaYap()"placeholder="Tarif ara...">
+    </div>
+  </div>
+  <ul>
+      <a href="mamul.html"><button>tereyağlı enfes mamul</button></a>
+      <a href="ıslak kek.html"><button>islak kek</button></a>
+      <a href="kuymak.html"><button> kuymak</button></a>
+  </ul>
+  </div>
+  <div style="margin-top: 20px;"></div>
+  <p>daha fazla tarif keşfetmek için </p>
+  
+  <h2>Gunun Tatlisi:</h2>
+  <img id="tatliResmi" src="mamul.jpg" style="width: 300px; border-radius: 10px;">
+
+  <footer>
+      <p>&copy; 2026 rahafs kitchen. tum haklari saklidir</p>
+  </footer>
+  <script>
+// تم تبسيط أسماء الصور هنا تماماً لضمان عملها
+let tarifler = [
+    { ad: "Islak kek", resim: "kek.jpg" },
+    { ad: "Enfes Mamul", resim: "mamul.jpg" },
+    { ad: "Enfes kuymak", resim: "kuymak.jpg" }
+];
+
+function rastgeleTarifSec() {
+    let rastgeleIndeks = Math.floor(Math.random() * tarifler.length);
+    let secilenTarifNesnesi = tarifler[rastgeleIndeks];
+    
+    document.getElementById("Onerilen-tarif").innerText = "Onerilen Tarif: " + secilenTarifNesnesi.ad;
+    document.getElementById("tatliResmi").src = secilenTarifNesnesi.resim;
+}
+
+function selamla(){
+    let isim = prompt("Lütfen adınızı girin:");
+    if (isim){
+        let isimTemiz = isim.toLowerCase();
+        if (isimTemiz === "rahaf") {
+            document.getElementById("karşılama-metni").innerText = "Geldi! Mutfagına hoş geldin Rahaf! 👩‍🍳💖";
+    }
+}
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>

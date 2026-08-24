@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ıslak kek</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <button oncLick="KaranLikMod()">KaranLık Mod</button>   
+<h1>ıslak kek</h1>
+<img src="kek.jpg" alt="tatlı" width="200" class="food-img">
+<div style="margin-top: 10px;">
+    <button onclick="begeniArttir">❤️ </button>
+    <span id="begen-sayisi">0</span>
+</div>
+<div style="margin: 15px 0; font-weight: bold;">
+    <span>kişi sayisi:</span>
+    <button onclick="porsiyonDegistir(-1)"> - </button>
+    <span id="porsiyon-sayisi">2</span>
+    <button onclick="porsiyonDegistir(1)"> + </button>
+</div>
+<h2>malzemeler:</h2>
+<ul style="display: flex; flex-direction: column; align-items: center;gap: 10px;">
+ <li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;">
+ <span id="un-miktari">1.5</span> su bardağı un
+ </li>
+  <li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;">
+    <span id="kakao-miktari">4</span>  yemek kaşığı kakao
+     </li>
+<li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;">
+ <span id="sut-miktari">1</span>  su bardağı sut    
+</li>
+<li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;">
+ <span id="yumurta-miktari">3</span> yumurta  
+</li>
+<li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;"> vanilya</li>
+<li style="background: white; padding: 10px; border-radius: 8px; width: 200px; border: 1px solid #e0d3c1; font-weight: bold;">kapartma tozu</li>
+</ul>
+<div style="margin-top: 30px;">
+  <a href="index.html" style="text-decoration: none; background-color: #b85c38; color: white; padding: 12px 25px; border-radius: 25px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);transition: all 0.3s;">Anasayfaya Dön</a>
+</div>
+<script>
+    let temelPorsiyon = 2;
+    function porsiyonDegistir(degisim){
+      let mevcutPorsiyon =parseInt(document.getElementById("porsiyon-sayisi").innerText);
+      let yeniPorsiyon = mevcutPorsiyon + degisim;
+      if (yeniPorsiyon < 2) return;
+      document.getElementById("porsiyon-sayisi").innerText = yeniPorsiyon;
+      let oran = yeniPorsiyon/temelPorsiyon;
+      document.getElementById("un-miktari").innerText= 2 *oran ;
+       document.getElementById("kakao-miktari").innerText= 3 *oran ;
+        document.getElementById("sut-miktari").innerText= 1 *oran ;
+        document.getElementById("yumurta-miktari").innerText= 2 *oran ; 
+    }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
